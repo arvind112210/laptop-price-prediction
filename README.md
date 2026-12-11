@@ -1,6 +1,6 @@
 # Laptop Price Prediction
 
-An end-to-end machine learning web application that predicts laptop prices in **Indian Rupees (₹)** from hardware specifications. Built from scratch with a shared feature-engineering module, multi-model benchmark (`Ridge Regression` vs. `Random Forest`), an EDA & evaluation notebook, and an interactive **Streamlit** interface.
+An end-to-end machine learning web application that predicts laptop prices in **Indian Rupees (₹)** from hardware specifications. Built from scratch with a shared feature-engineering module, a three-model benchmark (`Ridge Regression`, `Random Forest`, and `XGBoost`), an EDA & evaluation notebook, and an interactive **Streamlit** interface.
 
 ---
 
@@ -19,10 +19,10 @@ Key engineering highlights:
 
 - `app.py` — Streamlit web application for interactive price estimation
 - `data/laptop_data.csv` — Raw dataset (1,303 rows; 1,274 unique configurations)
-- `models/laptop_price_pipeline.pkl` — Trained scikit-learn preprocessing and regression pipeline
+- `models/laptop_price_pipeline.pkl` — Trained scikit-learn preprocessing and XGBoost regression pipeline
 - `notebooks/laptop_price_eda.ipynb` — Exploratory data analysis, distributions, cross-validation, and residual plots
 - `src/features.py` — Shared parsing and feature-engineering functions
-- `src/train.py` — Model training, holdout comparison, and pipeline serialization
+- `src/train.py` — Multi-model training, holdout comparison, and pipeline serialization
 - `requirements.txt` — Python dependencies
 - `LICENSE` — Repository license
 - `README.md` — Project documentation
@@ -62,7 +62,7 @@ The pipeline extracts **15 features** (`10` numeric + `5` categorical) from raw 
 | `Company` | `Company` | 19 laptop brands (Dell, Lenovo, HP, Asus, Acer, MSI, Apple, etc.). |
 | `TypeName` | `TypeName` | 6 form factors (`Notebook`, `Ultrabook`, `Gaming`, `2 in 1 Convertible`, `Workstation`, `Netbook`). |
 | `cpu_family` | `Cpu` | `Intel Core i7`, `Intel Core i5`, `Intel Core i3`, `Intel Core M / Xeon`, `Intel Celeron / Pentium / Atom`, `AMD Ryzen`, `AMD Other`. |
-| `gpu_brand` | `Gpu` | `Intel`, `Nvidia`, `AMD`, `Other`. |
+| `gpu_brand` | `Gpu` | `Intel`, `AMD`, `Nvidia Entry / MX`, `Nvidia GTX Mid`, `Nvidia GTX High`, `Nvidia Quadro`, `Other`. |
 | `os_clean` | `OpSys` | `Windows`, `macOS`, `Linux`, `Other / No OS`. |
 
 ### Target Transformation
@@ -72,14 +72,13 @@ Laptop prices are right-skewed, so models are trained on `log(Price)` and conver
 
 ## Model Benchmark (80/20 Holdout Split)
 
-`src/train.py` compares candidate regressors on the same deduplicated 80/20 split (`random_state=42`) and saves the lowest-RMSE pipeline to `models/laptop_price_pipeline.pkl`:
+`src/train.py` compares candidate regressors on the same deduplicated 80/20 split (`random_state=42`) and automatically saves the lowest-RMSE pipeline (`XGBoost`) to `models/laptop_price_pipeline.pkl`:
 
 | Model | Log R² | Log RMSE | INR MAE | INR RMSE |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ridge Regression (`alpha=10.0`)** | 0.8343 | 0.2514 | ₹13,462 | ₹27,067 |
-| **Random Forest Regressor** | **0.8779** | **0.2158** | **₹11,192** | **₹20,446** |
-
-> If `xgboost` is installed (`python -m pip install xgboost`), `src/train.py` also evaluates a regularized `XGBRegressor` automatically and saves whichever model achieves the lowest `Log RMSE`.
+| **Ridge Regression (`alpha=10.0`)** | 0.8461 | 0.2422 | ₹12,665 | ₹25,867 |
+| **Random Forest Regressor** | 0.8841 | 0.2102 | ₹10,769 | ₹19,596 |
+| **XGBoost Regressor** | **0.9012** | **0.1941** | **₹10,222** | **₹17,656** |
 
 ---
 
@@ -93,9 +92,6 @@ Laptop prices are right-skewed, so models are trained on `log(Price)` and conver
 
 3. **Run the Streamlit web app:**
    `python -m streamlit run app.py`
-
-4. **Push updates to GitHub:**
-   `git add . && git commit -m "Complete laptop price prediction project" && git push`
 
 ---
 

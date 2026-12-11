@@ -44,10 +44,11 @@ st.sidebar.write(
     "Predicts laptop prices in INR (₹) from hardware specifications using a "
     "scikit-learn preprocessing and regression pipeline trained on deduplicated laptop data."
 )
+# Replace lines 46-49 in app.py:
 st.sidebar.markdown("**Latest Holdout Benchmark (20% Split):**")
-st.sidebar.markdown("- **Model:** Random Forest (Log-Price Target)")
-st.sidebar.markdown("- **Log R² / RMSE:** `0.8779` / `0.2158`")
-st.sidebar.markdown("- **INR MAE:** `₹11,192`")
+st.sidebar.markdown("- **Model:** XGBoost Regressor (Log-Price Target)")
+st.sidebar.markdown("- **Log R² / RMSE:** `0.9012` / `0.1941`")
+st.sidebar.markdown("- **INR MAE / RMSE:** `₹10,222` / `₹17,656`")
 
 st.subheader("1. Core Hardware & System")
 c1, c2, c3 = st.columns(3)
@@ -100,7 +101,7 @@ with d3:
 ppi = compute_ppi(resolution, inches)
 st.info(f"Calculated Pixel Density (PPI): **{ppi:.2f}**")
 
-if st.button("Predict Laptop Price", type="primary", use_container_width=True):
+if st.button("Predict Laptop Price", type="primary", width="stretch"):
     input_df = pd.DataFrame(
         [
             {
@@ -135,4 +136,4 @@ if st.button("Predict Laptop Price", type="primary", use_container_width=True):
     m4.metric("Weight", f"{weight_kg:.1f} kg")
 
     with st.expander("View Model Input Row"):
-        st.dataframe(input_df.astype(str), use_container_width=True)
+        st.dataframe(input_df.astype(str), width="stretch")
