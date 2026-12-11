@@ -1,0 +1,74 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# OS Generated
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Distribution / Packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Testing
+.coverage
+.pytest_cache/
+.tox/
+
+# Model Files (Large files - optional, uncomment if models > 100MB)
+# *.pkl
+# *.joblib
+# *.h5
+# *.pt
+# *.pth
+
+# Data Files (Large files - optional, uncomment if data > 100MB)
+# *.csv
+# *.parquet
+# *.feather
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Docker
+.dockerignore
+
+# Heroku
+Procfile
+setup.sh
+
+# Temporary files
+*.tmp
+*.temp
