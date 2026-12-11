@@ -86,13 +86,24 @@ def parse_cpu_info(cpu_str: str) -> tuple[str, float]:
 
 
 def parse_gpu_brand(gpu_str: str) -> str:
-    first = str(gpu_str).strip().split()[0].lower() if str(gpu_str).strip() else ""
-    if "nvidia" in first:
-        return "Nvidia"
-    if "amd" in first:
-        return "AMD"
+    s = str(gpu_str).strip()
+    if not s:
+        return "Other"
+    low = s.lower()
+    first = low.split()[0]
+
     if "intel" in first:
         return "Intel"
+    if "amd" in first:
+        return "AMD"
+    if "nvidia" in first:
+        if "quadro" in low:
+            return "Nvidia Quadro"
+        if any(tok in low for tok in ["gtx 1070", "gtx1070", "gtx 1080", "gtx1080", "gtx 980", "gtx 970", "980 sli"]):
+            return "Nvidia GTX High"
+        if any(tok in low for tok in ["gtx 1050", "gtx1050", "gtx 1060", "gtx1060", "gtx 960", "gtx 950", "960m", "950m", "960"]):
+            return "Nvidia GTX Mid"
+        return "Nvidia Entry / MX"
     return "Other"
 
 
